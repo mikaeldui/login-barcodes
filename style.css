@@ -36,7 +36,7 @@ main { margin-top: -40px; }
 .frame canvas { max-width: 100%; max-height: 100%; image-rendering: pixelated; }
 
 .meta { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--bs-border-color); }
-.badge.wasm { background: linear-gradient(90deg, #654ff0, #8b5cf6); font-size: .65rem; }
+
 
 @media print {
     .hero, .panel, .meta, footer { display: none; }

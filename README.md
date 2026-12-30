@@ -10,4 +10,12 @@ It's run 100% in the browser and is available here: https://mikaeldui.github.io/
 
 ## WebAssembly
 
-Barcode matrices (Aztec, QR) are rasterised by a small hand-assembled WebAssembly module, [`wasm/raster.wasm`](wasm/raster.wasm), with an automatic JavaScript fallback. Rebuild it with `node tools/build-wasm.js`. Encoding is still done by `barcode.js` (Aztec, QR) and `bwip-js` (DotCode, Han Xin).
+All barcode encoding (Aztec, QR, DotCode, Han Xin) and PNG rendering runs in [`wasm/barcodes.wasm`](wasm/barcodes.wasm), a small Rust crate in [`barcodes/`](barcodes) built on [`bwipp-rs`](https://crates.io/crates/bwipp-rs). Rebuild it with:
+
+```sh
+rustup target add wasm32-unknown-unknown
+cd barcodes && cargo build --release --target wasm32-unknown-unknown
+cp target/wasm32-unknown-unknown/release/barcodes.wasm ../wasm/
+```
+
+Note: DotCode can't encode non-ASCII characters (the page shows the encoder's message).

@@ -10,8 +10,6 @@
         integrity="sha256-PI8n5gCcz9cQqQXm3PEtDuPG8qx9oFsFctPg0S5zb8g=" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
     <script>document.documentElement.dataset.bsTheme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
-    <script src="https://cdn.jsdelivr.net/npm/bwip-js@4.7.0/dist/bwip-js.min.js"></script>
-    <script src="barcode.js"></script>
     <script type="module" src="app.js"></script>
 </head>
 
@@ -60,12 +58,12 @@
         <section class="grid" aria-label="Barcodes">
             <article class="card-code">
                 <div class="frame"><canvas id="az" role="img" aria-label="Aztec barcode"></canvas></div>
-                <div class="meta"><strong>Aztec</strong><span class="badge wasm">WASM</span>
+                <div class="meta"><strong>Aztec</strong>
                     <button class="btn btn-sm btn-outline-primary ms-auto" data-download="az">Download</button></div>
             </article>
             <article class="card-code">
                 <div class="frame"><canvas id="qr" role="img" aria-label="QR barcode"></canvas></div>
-                <div class="meta"><strong>QR</strong><span class="badge wasm">WASM</span>
+                <div class="meta"><strong>QR</strong>
                     <button class="btn btn-sm btn-outline-primary ms-auto" data-download="qr">Download</button></div>
             </article>
             <article class="card-code">
@@ -81,7 +79,7 @@
         </section>
 
         <footer class="text-center small text-body-secondary mt-5">
-            Everything runs in your browser and nothing is sent to any server.
+            Encoding runs in your browser as WebAssembly and nothing is sent to any server.
             <a href="https://github.com/mikaeldui/login-barcodes">Source Code</a>
         </footer>
     </main>
